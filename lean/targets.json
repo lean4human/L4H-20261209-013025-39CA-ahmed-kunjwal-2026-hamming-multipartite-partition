@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-013025-39CA-ahmed-kunjwal-2026-hamming-multipartite-partition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 4$ and every tuple of integers $d_1,\\ldots,d_n$ with $d_i\\ge 2$ for all $i$, the mixed-alphabet Hamming graph $H(n,[d_1,\\ldots,d_n])$ admits a genuinely multipartite partition into maximal cliques.\n\nIts vertices are the words in $\\prod_{i=1}^n\\{0,\\ldots,d_i-1\\}$, with an edge between two words exactly when they differ in one coordinate. A partition into maximal cliques is a family of nonempty inclusion-maximal cliques in which each vertex belongs to exactly one member. A full line in direction $i$ fixes all coordinates except $i$ and lets coordinate $i$ range over its entire alphabet. The partition is genuinely multipartite if it contains a full line in every coordinate direction.",
+          "title": "Ahmed–Kunjwal Conjecture V.1 on genuinely multipartite maximal-clique partitions of mixed-alphabet Hamming graphs",
+          "value": "This establishes that a mixed-alphabet Hamming graph can be tiled by full coordinate lines while using every direction. In §V.B the authors identify such partitions as the combinatorial family used to study the maximum depth of genuinely multipartite MECC circuits."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 4$ 和每组满足 $d_i\\ge 2$（对所有 $i$）的整数字母表大小 $d_1,\\ldots,d_n$，混合字母表汉明图 $H(n,[d_1,\\ldots,d_n])$ 都存在一个真正多体的极大团划分。\n\n图的顶点是 $\\prod_{i=1}^n\\{0,\\ldots,d_i-1\\}$ 中的字。两个字恰在一个坐标取值不同时相邻。极大团划分由非空且在包含关系下极大的团组成，每个顶点恰属于其中一个团。方向 $i$ 的完整坐标线固定其余坐标，并让第 $i$ 个坐标取遍其字母表。若每个坐标方向都至少有一条完整坐标线属于该划分，则称该划分为真正多体。",
+          "title": "Ahmed–Kunjwal 猜想 V.1：混合字母表汉明图的真正多体极大团划分",
+          "value": "该命题确立了混合字母表汉明图可以用完整坐标线划分，并同时用到每个方向。原文 §V.B 以这类划分作为研究真正多体 MECC 电路最大深度的组合对象。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nasra Daher Ahmed",
+          "Ravi Kunjwal"
+        ],
+        "locator": "arXiv:2610.00579v1, §V.B (Maximum depth), Conjecture V.1 and the preceding alphabet-size condition, p. 8. See Definition V.1 and the discussion before §V.A, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Ahmed and Kunjwal state Conjecture V.1 in the cited version and attribute the all-binary case to Joshua Erde (Ref. [23]). Their Theorem V.2 gives the maximum depth for the qubit case. The cited TrureTuring theorem supplies an affirmative Lean proof for all the mixed alphabets in the conjecture.",
+        "revision": "b4642ad27091018f1063a1376cbe21a6d67afa3d",
+        "sha256": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27"
+      },
+      "state": "preparing",
+      "target_digest": "93f20bfe5b3c08cc1fa664b502d5ec53ea6411b7f6b08a1eb46e9c4545798935"
+    }
+  }
 }
