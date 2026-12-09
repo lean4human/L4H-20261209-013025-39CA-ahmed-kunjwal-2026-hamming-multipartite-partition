@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 4$ and every tuple of integers $d_1,\\ldots,d_n$ with $d_i\\ge 2$ for all $i$",
+      "id": "dimensions",
+      "lean_fragment": "∀ (n : ℕ), 4 ≤ n → ∀ (d : Fin n → ℕ), (∀ i, 2 ≤ d i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its vertices are the words in $\\prod_{i=1}^n\\{0,\\ldots,d_i-1\\}$, with an edge between two words exactly when they differ in one coordinate.",
+      "id": "adjacency",
+      "lean_fragment": "Adj x y := ∃ i, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition into maximal cliques is a family of nonempty inclusion-maximal cliques in which each vertex belongs to exactly one member.",
+      "id": "maximal-cliques",
+      "lean_fragment": "(∀ S ∈ P, S.Nonempty ∧ (∃ i x, S = ahmedKunjwalHammingLine i x) ∧\n        Maximal (ahmedKunjwalHammingGraph d).IsClique S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each vertex belongs to exactly one member",
+      "id": "partition",
+      "lean_fragment": "(∀ x : (i : Fin n) → Fin (d i), ∃! S, S ∈ P ∧ x ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The partition is genuinely multipartite if it contains a full line in every coordinate direction.",
+      "id": "all-directions",
+      "lean_fragment": "(∀ i : Fin n, ∃ x : (j : Fin n) → Fin (d j), ahmedKunjwalHammingLine i x ∈ P)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4642ad27091018f1063a1376cbe21a6d67afa3d",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition is the complete universal graph-existence assertion in Conjecture V.1, for independently chosen alphabets of size at least two in dimension at least four.",
+      "credit": "Nasra Daher Ahmed and Ravi Kunjwal, Characterizing unitaries via quasi-process functions, arXiv:2610.00579v1, 30 September 2026, §V.B, Conjecture V.1. The authors credit Joshua Erde (Ref. [23]) for the binary perfect-matching case. TrureTuring supplies the full graph proof at revision 780a0667dd08f5c8c192a3aac162200c3af08b9a.",
+      "motivation": "The authors relate the depth of genuinely multipartite MECC circuits to partitions of generalized Hamming graphs into inclusion-maximal cliques that use every direction.",
+      "statement": "For every integer $n\\ge 4$ and every tuple of integers $d_1,\\ldots,d_n$ with $d_i\\ge 2$ for all $i$, the mixed-alphabet Hamming graph $H(n,[d_1,\\ldots,d_n])$ admits a genuinely multipartite partition into maximal cliques.\n\nIts vertices are the words in $\\prod_{i=1}^n\\{0,\\ldots,d_i-1\\}$, with an edge between two words exactly when they differ in one coordinate. A partition into maximal cliques is a family of nonempty inclusion-maximal cliques in which each vertex belongs to exactly one member. A full line in direction $i$ fixes all coordinates except $i$ and lets coordinate $i$ range over its entire alphabet. The partition is genuinely multipartite if it contains a full line in every coordinate direction.",
+      "title": "Ahmed–Kunjwal Conjecture V.1 on genuinely multipartite maximal-clique partitions of mixed-alphabet Hamming graphs"
+    },
+    "zh": {
+      "contribution": "登记命题完整表达猜想 V.1，即至少四维、每个字母表大小独立且至少为二的汉明图存在全方向极大团划分。",
+      "credit": "原猜想由 Nasra Daher Ahmed 与 Ravi Kunjwal 在 2026 年 9 月 30 日的 arXiv:2610.00579v1 第 V.B 节提出。原文将二元情形归功于 Joshua Erde（参考文献 [23]）。TrureTuring 固定提交 780a0667dd08f5c8c192a3aac162200c3af08b9a 给出完整图论证明。",
+      "motivation": "作者把真正多体 MECC 电路的深度研究联系到广义汉明图中使用每个方向的极大团划分。",
+      "statement": "对每个整数 $n\\ge 4$ 和每组满足 $d_i\\ge 2$（对所有 $i$）的整数字母表大小 $d_1,\\ldots,d_n$，混合字母表汉明图 $H(n,[d_1,\\ldots,d_n])$ 都存在一个真正多体的极大团划分。\n\n图的顶点是 $\\prod_{i=1}^n\\{0,\\ldots,d_i-1\\}$ 中的字。两个字恰在一个坐标取值不同时相邻。极大团划分由非空且在包含关系下极大的团组成，每个顶点恰属于其中一个团。方向 $i$ 的完整坐标线固定其余坐标，并让第 $i$ 个坐标取遍其字母表。若每个坐标方向都至少有一条完整坐标线属于该划分，则称该划分为真正多体。",
+      "title": "Ahmed–Kunjwal 猜想 V.1：混合字母表汉明图的真正多体极大团划分"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-013025-39CA-ahmed-kunjwal-2026-hamming-multipartite-partition",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed dimension is 4, with any allowed alphabet sizes, including binary and mixed sizes. No upper dimension or alphabet bound occurs.",
+    "correspondence": {
+      "conclusion": "A family of nonempty maximal full lines partitions the entire product and includes a line along each direction.",
+      "correspondence": "The frozen manuscript and formal target implement each original clause. Adding the full-line condition is equivalent under the graph hypotheses, since every maximal clique must be a complete coordinate line.",
+      "definitions": "The dependent word product and exactly-one-coordinate adjacency give the generalized Hamming graph. Full lines are precisely its nonempty inclusion-maximal cliques under the hypotheses.",
+      "hypotheses": "Every n ≥ 4 and every function d : Fin n → ℕ with all d i ≥ 2. Equal sizes are allowed.",
+      "reviewer": "site-review-mpXBfhScOM0ZnLSJvMyFcI3oLUBj-FOdA4zeR5KcyK0",
+      "scope": "The source conjecture is the graph-existence assertion. The separate questions about quantum process purification, PFU characterization, circuit-depth optimization, and lower-dimensional impossibility have distinct mathematical conclusions.",
+      "source_statement": "Conjecture V.1, §V.B p. 8 in arXiv:2610.00579v1, https://arxiv.org/html/2610.00579v1#S5.Thmconjecture1. The preceding §V exposition defines the graph, cliques and genuine multipartiteness, and §V.B specifies arbitrary alphabet sizes at least two."
+    },
+    "dependencies": "Only Mathlib.Combinatorics.SimpleGraph.Clique is imported in the target. Independent Lean 4.35.0 compilation of the exact frozen target and the fixed upstream proof succeeds on Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target has no axiom dependencies.",
+    "domains": "Natural dimensions and finite nonempty alphabets, represented with Fin n and Fin (d i). The family is a set of sets of vertices.",
+    "nonvacuity": "Every alphabet has two distinct symbols. The mixed product and lines are nonempty, and the all-directions clause requires actual members in a single partition.",
+    "preparer": "site-publication-b4642ad27091018f1063a1376cbe21a6d67afa3d",
+    "reviewer": "site-review-mpXBfhScOM0ZnLSJvMyFcI3oLUBj-FOdA4zeR5KcyK0",
+    "source_sha256": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27",
+    "target_digest": "93f20bfe5b3c08cc1fa664b502d5ec53ea6411b7f6b08a1eb46e9c4545798935"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nasra Daher Ahmed",
+      "Ravi Kunjwal"
+    ],
+    "locator": "arXiv:2610.00579v1, §V.B (Maximum depth), Conjecture V.1 and the preceding alphabet-size condition, p. 8. See Definition V.1 and the discussion before §V.A, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Ahmed and Kunjwal state Conjecture V.1 in the cited version and attribute the all-binary case to Joshua Erde (Ref. [23]). Their Theorem V.2 gives the maximum depth for the qubit case. The cited TrureTuring theorem supplies an affirmative Lean proof for all the mixed alphabets in the conjecture.",
+    "revision": "b4642ad27091018f1063a1376cbe21a6d67afa3d",
+    "sha256": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27"
+  },
+  "source_digest": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27",
+  "sources": {
+    "README.md": {
+      "sha256": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\n\n/-- Adjacent mixed-alphabet words differ in exactly one coordinate. -/\ndef ahmedKunjwalHammingGraph {n : ℕ} (d : Fin n → ℕ) :\n    SimpleGraph ((i : Fin n) → Fin (d i)) where\n  Adj x y := ∃ i, x i ≠ y i ∧ ∀ j, j ≠ i → x j = y j\n  symm := ⟨by\n    rintro x y ⟨i, hne, heq⟩\n    exact ⟨i, hne.symm, fun j hj => (heq j hj).symm⟩⟩\n  loopless := ⟨by\n    rintro x ⟨i, hi, _⟩\n    exact hi rfl⟩\n\n/-- The full line through `x` in direction `i` fixes all other coordinates. -/\ndef ahmedKunjwalHammingLine {n : ℕ} {d : Fin n → ℕ} (i : Fin n)\n    (x : (j : Fin n) → Fin (d j)) : Set ((j : Fin n) → Fin (d j)) :=\n  {y | ∀ j, j ≠ i → y j = x j}\n\n/-- Ahmed–Kunjwal Conjecture V.1, arXiv:2610.00579v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 4 ≤ n → ∀ (d : Fin n → ℕ), (∀ i, 2 ≤ d i) →\n    ∃ P : Set (Set ((i : Fin n) → Fin (d i))),\n      (∀ S ∈ P, S.Nonempty ∧ (∃ i x, S = ahmedKunjwalHammingLine i x) ∧\n        Maximal (ahmedKunjwalHammingGraph d).IsClique S) ∧\n      (∀ x : (i : Fin n) → Fin (d i), ∃! S, S ∈ P ∧ x ∈ S) ∧\n      (∀ i : Fin n, ∃ x : (j : Fin n) → Fin (d j), ahmedKunjwalHammingLine i x ∈ P)\n",
+    "state": "preparing",
+    "target_digest": "93f20bfe5b3c08cc1fa664b502d5ec53ea6411b7f6b08a1eb46e9c4545798935"
+  },
+  "target_id": "proposition"
+}
