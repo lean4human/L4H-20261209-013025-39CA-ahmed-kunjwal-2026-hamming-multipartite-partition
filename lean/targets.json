@@ -24,6 +24,30 @@
           "value": "该命题确立了混合字母表汉明图可以用完整坐标线划分，并同时用到每个方向。原文 §V.B 以这类划分作为研究真正多体 MECC 电路最大深度的组合对象。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed dimension is 4, with any allowed alphabet sizes, including binary and mixed sizes. No upper dimension or alphabet bound occurs.",
+        "correspondence": {
+          "conclusion": "A family of nonempty maximal full lines partitions the entire product and includes a line along each direction.",
+          "correspondence": "The frozen manuscript and formal target implement each original clause. Adding the full-line condition is equivalent under the graph hypotheses, since every maximal clique must be a complete coordinate line.",
+          "definitions": "The dependent word product and exactly-one-coordinate adjacency give the generalized Hamming graph. Full lines are precisely its nonempty inclusion-maximal cliques under the hypotheses.",
+          "hypotheses": "Every n ≥ 4 and every function d : Fin n → ℕ with all d i ≥ 2. Equal sizes are allowed.",
+          "reviewer": "site-review-mpXBfhScOM0ZnLSJvMyFcI3oLUBj-FOdA4zeR5KcyK0",
+          "scope": "The source conjecture is the graph-existence assertion. The separate questions about quantum process purification, PFU characterization, circuit-depth optimization, and lower-dimensional impossibility have distinct mathematical conclusions.",
+          "source_statement": "Conjecture V.1, §V.B p. 8 in arXiv:2610.00579v1, https://arxiv.org/html/2610.00579v1#S5.Thmconjecture1. The preceding §V exposition defines the graph, cliques and genuine multipartiteness, and §V.B specifies arbitrary alphabet sizes at least two."
+        },
+        "dependencies": "Only Mathlib.Combinatorics.SimpleGraph.Clique is imported in the target. Independent Lean 4.35.0 compilation of the exact frozen target and the fixed upstream proof succeeds on Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target has no axiom dependencies.",
+        "domains": "Natural dimensions and finite nonempty alphabets, represented with Fin n and Fin (d i). The family is a set of sets of vertices.",
+        "evidence": {
+          "audit_sha256": "13a325391be335b1fca49eebbee28d133cd9499e44daced75b0d7f99a2670cab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b695ce5dda35a6f513d29e8a84e5d2dbde0a4272f2a56d283cacf9ac9585b722"
+        },
+        "nonvacuity": "Every alphabet has two distinct symbols. The mixed product and lines are nonempty, and the all-directions clause requires actual members in a single partition.",
+        "preparer": "site-publication-b4642ad27091018f1063a1376cbe21a6d67afa3d",
+        "reviewer": "site-review-mpXBfhScOM0ZnLSJvMyFcI3oLUBj-FOdA4zeR5KcyK0",
+        "source_sha256": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27",
+        "target_digest": "93f20bfe5b3c08cc1fa664b502d5ec53ea6411b7f6b08a1eb46e9c4545798935"
+      },
       "source": {
         "authors": [
           "Nasra Daher Ahmed",
@@ -35,7 +59,7 @@
         "revision": "b4642ad27091018f1063a1376cbe21a6d67afa3d",
         "sha256": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "93f20bfe5b3c08cc1fa664b502d5ec53ea6411b7f6b08a1eb46e9c4545798935"
     }
   }
