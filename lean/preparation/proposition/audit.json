@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=4 and d_i=2 are included. Lower dimensions and singleton alphabets lie outside the conjecture.",
+      "clause": "dimensions",
+      "conclusion": "Every allowed dimension and size tuple is covered.",
+      "definitions": "Fin n indexes the n coordinates and Fin (d i) is the alphabet of coordinate i.",
+      "dependencies": "Natural numbers faithfully represent the positive integer dimensions. No extra uniformity of sizes is assumed.",
+      "hypotheses": "n ≥ 4 and all d i ≥ 2 agree with n > 3 and d_k ≥ 2 in §V.B.",
+      "nonvacuity": "Each coordinate has 0 and 1, so the vertex space exists and each direction can vary.",
+      "quantifiers": "The dimension and every individual alphabet size are universally quantified.",
+      "scope_and_credit": "Ahmed and Kunjwal, Conjecture V.1 and §V.B p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices have no loop. Pairs with two differences are excluded.",
+      "clause": "adjacency",
+      "conclusion": "The graph implements Definition V.1 exactly.",
+      "definitions": "Dependent functions model precisely the mixed Cartesian product; the existential witness identifies one disagreement and all other coordinates agree.",
+      "dependencies": "Mathlib SimpleGraph with directly proved symmetry and looplessness.",
+      "hypotheses": "The dimension and sizes are as in the universal target.",
+      "nonvacuity": "For each vertex, changing any one coordinate to another value yields a neighbor.",
+      "quantifiers": "The graph is defined for every size function, with adjacency for each pair of vertices.",
+      "scope_and_credit": "Definition V.1, p. 7, of the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons extend along any coordinate. Lines of different sizes may each be maximal.",
+      "clause": "maximal-cliques",
+      "conclusion": "Every member is a nonempty maximal clique and a complete coordinate line.",
+      "definitions": "Maximal uses inclusion on vertex sets. The line is the entire set fixing off-direction coordinates.",
+      "dependencies": "Mathlib IsClique and Maximal, with no assumed matching or partition.",
+      "hypotheses": "Each alphabet contains at least two symbols.",
+      "nonvacuity": "Pick two distinct vertices in any maximal clique. They differ at one coordinate, and any other clique vertex must agree with both off that coordinate. Maximality gives the whole line. Conversely an outsider differs at an off-direction coordinate and fails adjacency to a line vertex chosen to differ also in the line direction.",
+      "quantifiers": "Each member of the existential family must satisfy all of the conditions.",
+      "scope_and_credit": "Definition V.2 and the immediately following paragraph, p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No vertices are left uncovered, even for different alphabet sizes.",
+      "clause": "partition",
+      "conclusion": "The family covers the entire graph, and two different members never intersect.",
+      "definitions": "P is a set of vertex sets. Existential uniqueness combines coverage and disjointness.",
+      "dependencies": "Set membership and ExistsUnique.",
+      "hypotheses": "All vertices of the defined mixed Hamming graph are included.",
+      "nonvacuity": "The zero word exists, so a witness family must have at least one member.",
+      "quantifiers": "Every vertex has exactly one containing member.",
+      "scope_and_credit": "§V.B, p. 8, explicitly requires the maximal cliques to cover all the vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal or unequal alphabet sizes are included.",
+      "clause": "all-directions",
+      "conclusion": "Every coordinate occurs as the varying coordinate of at least one member.",
+      "definitions": "A full line varies freely at i with all other coordinates fixed.",
+      "dependencies": "The explicitly defined set of full coordinate lines.",
+      "hypotheses": "Every alphabet has at least two symbols, so direction is well-defined.",
+      "nonvacuity": "Each such line contains two vertices differing exactly at i, so the all-directions condition has its intended geometric meaning.",
+      "quantifiers": "For every coordinate i, some full line in direction i belongs to the same partition P.",
+      "scope_and_credit": "§V, paragraph before §V.A, p. 7, and Conjecture V.1, p. 8. The binary case is attributed to Joshua Erde, Ref. [23].",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b695ce5dda35a6f513d29e8a84e5d2dbde0a4272f2a56d283cacf9ac9585b722",
+  "repository": "lean4human/L4H-20261209-013025-39CA-ahmed-kunjwal-2026-hamming-multipartite-partition",
+  "reviewer_operation": "site-review-mpXBfhScOM0ZnLSJvMyFcI3oLUBj-FOdA4zeR5KcyK0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v1 paper, PDF pp. 7–8 and HTML §V, gives adjacency (Definition V.1), clique (Definition V.2), the all-directions condition before §V.A, coverage in §V.B, arbitrary d_k ≥ 2 and n > 3 in Conjecture V.1 and its context. The frozen proposition includes all of these. Every maximal clique contains an edge because each vertex can be extended along a coordinate. Any clique containing an edge must lie within that edge’s full line, and maximality then forces the full line, which is itself maximal. Thus the explicit line condition preserves the exact scope. Both published language versions agree with the frozen statement. The paper credits Erde for the binary case and states the general claim as a conjecture. Conjecture VII.1 and the §VIII research directions are distinct. The frozen Lean SHA-256 is 93f20bfe5b3c08cc1fa664b502d5ec53ea6411b7f6b08a1eb46e9c4545798935.",
+  "source_digest": "bb1e149ec89ce81527344efc20d8b4f67d11b1e345ef0521aecf56b584e3df27",
+  "target_id": "proposition"
+}
